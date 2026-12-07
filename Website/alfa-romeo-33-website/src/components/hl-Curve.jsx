@@ -1,31 +1,27 @@
-import { Canvas } from '@react-three/fiber'
-import { PresentationControls, useGLTF } from '@react-three/drei'
+import DemandPresentation from './DemandPresentation'
+import HighlightCanvas from './HighlightCanvas'
+import { useGLTF } from '@react-three/drei'
 import CarStillModel from './carStill'
-import { StrictMode, Suspense } from 'react'
+import { Suspense } from 'react'
 
-export default function HLCurve() {
+export default function HLCurve({ active, reduced }) {
   const { cameras } = useGLTF('./carModel/Curve_r3f.gltf')
 
   return (
-    <>
-      <StrictMode>
-        <Canvas camera={cameras[0]}>
-          <PresentationControls
-            global
-            config={{ mass: 1, tension: 100 }}
-            snap={{ mass: 1, tension: 100 }}
-            rotation={[-0.05, Math.PI / 12, 0.1]}
-            polar={[-Math.PI / 8, Math.PI / 8]}
-            azimuth={[-Math.PI / 4, Math.PI / 4]}
-          >
-            <Suspense fallback={null}>
-              <CarStillModel />
-            </Suspense>
-          </PresentationControls>
-        </Canvas>
-      </StrictMode>
-    </>
+    <HighlightCanvas active={active} camera={cameras[0]}>
+      <DemandPresentation
+        enabled={!reduced}
+        global
+        config={{ mass: 1, tension: 100 }}
+        snap={{ mass: 1, tension: 100 }}
+        rotation={[-0.05, Math.PI / 12, 0.1]}
+        polar={[-Math.PI / 8, Math.PI / 8]}
+        azimuth={[-Math.PI / 4, Math.PI / 4]}
+      >
+        <Suspense fallback={null}>
+          <CarStillModel />
+        </Suspense>
+      </DemandPresentation>
+    </HighlightCanvas>
   )
 }
-
-useGLTF.preload('./carModel/Curve_r3f.gltf')

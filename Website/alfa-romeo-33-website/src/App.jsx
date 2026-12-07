@@ -1,16 +1,18 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import carIMG from './heroImage/Optimized_car.png'
 import groundIMG from './heroImage/ground.png'
 import Iframe from 'react-iframe'
-import HLCurve from './components/hl-Curve'
-import HLDoor from './components/hl-Door'
-import HLCollections from './components/hl-Collections'
+import Highlight from './components/Highlight'
 import ImageCarousel from './components/ImageCarousel'
 import logo from './img/alfaRomeoLogo.png'
 import './App.css'
 // import './fonts/SpaceGrotesk-Medium.ttf'
 // import './fonts/SpaceGrotesk-Regular.ttf'
 // import './fonts/ZenDots-Regular.ttf'
+
+const HLCurve = lazy(() => import('./components/hl-Curve'))
+const HLDoor = lazy(() => import('./components/hl-Door'))
+const HLCollections = lazy(() => import('./components/hl-Collections'))
 
 function App() {
   return (
@@ -80,11 +82,7 @@ function App() {
                   racing car.
                 </p>
               </div>
-              <div className="hl-card-canvas">
-                <Suspense fallback={null}>
-                  <HLCurve />
-                </Suspense>
-              </div>
+              <Highlight scene={HLCurve} poster="/posters/curve.jpg" label="Front bodywork of the 33 Stradale" />
             </div>
 
             <div className="hl-card">
@@ -98,11 +96,7 @@ function App() {
                   Stradale's distinctive and exotic appearance.
                 </p>
               </div>
-              <div className="hl-card-canvas">
-                <Suspense fallback={null}>
-                  <HLDoor />
-                </Suspense>
-              </div>
+              <Highlight scene={HLDoor} poster="/posters/door.jpg" label="33 Stradale with its butterfly doors open" />
             </div>
             <div className="hl-card">
               <div className="hl-card-content">
@@ -115,9 +109,7 @@ function App() {
                   it highly sought after by collectors.
                 </p>
               </div>
-              <div className="hl-card-canvas">
-                <HLCollections />
-              </div>
+              <Highlight scene={HLCollections} poster="/posters/collection.jpg" label="Collection of 33 Stradale models" />
             </div>
           </div>
         </div>

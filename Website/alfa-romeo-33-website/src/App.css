@@ -18,8 +18,9 @@
   src: local('ZenDots-Regular.ttf');
 } */
 
-canvas {
-  touch-action: none;
+.hl-card-canvas canvas,
+.hl-card-canvas .door-control {
+  touch-action: pan-y pinch-zoom;
 }
 
 html {
@@ -649,3 +650,14 @@ footer {
     color: var(--black);
   }
 }
+
+
+.scene-poster,
+.door-control {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-poster { object-fit: contain; }
+.door-control:focus-visible { outline: 2px solid var(--white-text); }

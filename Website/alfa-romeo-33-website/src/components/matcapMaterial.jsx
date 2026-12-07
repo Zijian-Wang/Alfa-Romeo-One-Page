@@ -1,31 +1,14 @@
-import * as THREE from 'three'
-import { useMatcapTexture } from '@react-three/drei'
+import { useEffect, useMemo } from 'react'
+import { useTexture } from '@react-three/drei'
+import { DoubleSide, MeshMatcapMaterial } from 'three'
 
-export default function MatcapMaterial(params) {
-  // Black matcap texture
-  // const [matcapBlack] = useMatcapTexture('0A0A0A_A9A9A9_525252_747474', 256)
-
-  // Black matcap texture
-  // const [matcapTire] = useMatcapTexture('090909_9C9C9C_555555_7C7C7C', 256)
-
-  // diffused matcap texture
-  const [matcapTexture] = useMatcapTexture('070B0C_B2C7CE_728FA3_5B748B', 256)
-
-  const matcapMaterial = new THREE.MeshMatcapMaterial({
-    matcap: matcapTexture,
-    color: '#ff6d63',
-  })
-  matcapMaterial.side = THREE.DoubleSide
-
-  const wireframeMaterial = new THREE.MeshStandardMaterial({
-    // matcap: matcapTexture,
-    color: '#ff6d63',
-    wireframe: true,
-  })
-  wireframeMaterial.side = THREE.DoubleSide
-  wireframeMaterial.wireframeLinewidth = 10
-
-  const material = params === 'wireframe' ? wireframeMaterial : matcapMaterial
-
+// Same 256px texture used by the original useMatcapTexture call:
+// emmelleppi/matcaps @ 9b36ccaaf0a24881a39062d05566c9e92be4aa0d, directory 256.
+export default function useMatcapMaterial() {
+  const matcap = useTexture('/matcaps/070B0C_B2C7CE_728FA3_5B748B-256px.png')
+  const material = useMemo(() => new MeshMatcapMaterial({
+    matcap, color: '#ff6d63', side: DoubleSide,
+  }), [matcap])
+  useEffect(() => () => material.dispose(), [material])
   return material
 }
