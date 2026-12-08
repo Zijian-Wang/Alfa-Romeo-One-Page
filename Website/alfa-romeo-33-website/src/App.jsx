@@ -10,9 +10,17 @@ import './App.css'
 // import './fonts/SpaceGrotesk-Regular.ttf'
 // import './fonts/ZenDots-Regular.ttf'
 
-const HLCurve = lazy(() => import('./components/hl-Curve'))
-const HLDoor = lazy(() => import('./components/hl-Door'))
-const HLCollections = lazy(() => import('./components/hl-Collections'))
+import curveModel from './models/curve.glb?url'
+import doorModel from './models/door.glb?url'
+import collectionModel from './models/collection.glb?url'
+
+function highlight(load, model) {
+  return { Component: lazy(load), load, model }
+}
+
+const HLCurve = highlight(() => import('./components/hl-Curve'), curveModel)
+const HLDoor = highlight(() => import('./components/hl-Door'), doorModel)
+const HLCollections = highlight(() => import('./components/hl-Collections'), collectionModel)
 
 function App() {
   return (

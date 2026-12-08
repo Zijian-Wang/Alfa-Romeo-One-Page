@@ -1,12 +1,16 @@
+import doorModel from '../models/door.glb?url'
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PerspectiveCamera, useGLTF } from '@react-three/drei'
-import { AnimationMixer, LoopOnce } from 'three'
+import { AnimationMixer, LoopOnce, Vector3 } from 'three'
 import useMatcapMaterial from './matcapMaterial'
 
-export default function CarAnimModel({ open, reduced, onToggle }) {
+export default function CarAnimModel({ button, open, reduced, onToggle }) {
   const group = useRef()
-  const { nodes, animations } = useGLTF('./carModel/Door_r3f_02.gltf')
+  const grille = useRef()
+  const projected = useMemo(() => new Vector3(), [])
+  const lastX = useRef(null)
+  const { nodes, animations } = useGLTF(doorModel)
   const matcapMaterial = useMatcapMaterial()
   const mixer = useMemo(() => new AnimationMixer(), [])
   const playing = useRef([])
@@ -40,6 +44,16 @@ export default function CarAnimModel({ open, reduced, onToggle }) {
   }, [open, reduced, animations, mixer, invalidate])
 
   useFrame((state, delta) => {
+    if (grille.current && button.current && state.camera.name === 'Cam_Front') {
+      state.camera.updateWorldMatrix(true, false)
+      grille.current.getWorldPosition(projected).project(state.camera)
+      const x = (projected.x + 1) * 50
+      if (x !== lastX.current) {
+        button.current.style.setProperty('--grille-x', x + '%')
+        button.current.style.visibility = 'visible'
+        lastX.current = x
+      }
+    }
     if (!playing.current.some(action => action.isRunning())) return
     // A demand frame can follow seconds of idle time. Keep the first step small.
     mixer.update(Math.min(delta, 1 / 20))
@@ -105,7 +119,10 @@ export default function CarAnimModel({ open, reduced, onToggle }) {
               geometry={nodes.Car_Body_Still.geometry}
               material={matcapMaterial}
               position={[0, 195.78, -24.79]}
-            />
+            >
+              {/* Center of the fixed grille badge in the body mesh's coordinates. */}
+              <object3D ref={grille} position={[0, 0.4, -2.55]} />
+            </mesh>
           </group>
         </group>
         <PerspectiveCamera

@@ -16,7 +16,20 @@ function supportsWebGL() {
   return webGL
 }
 
-export default function Highlight({ scene: Scene, poster, label }) {
+const requested = new Set()
+function preload(url, as) {
+  if (requested.has(url)) return
+  requested.add(url)
+  const link = document.createElement('link')
+  link.rel = 'preload'
+  link.as = as
+  link.href = url
+  link.crossOrigin = 'anonymous'
+  document.head.appendChild(link)
+}
+
+export default function Highlight({ scene, poster, label }) {
+  const Scene = scene.Component
   const host = useRef(null)
   const [entered, setEntered] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -34,17 +47,28 @@ export default function Highlight({ scene: Scene, poster, label }) {
       setVisible(entry.isIntersecting)
       if (entry.isIntersecting && supportsWebGL()) setEntered(true)
     })
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || document.hidden) return
+      nearby.disconnect()
+      if (!navigator.connection?.saveData && supportsWebGL()) {
+        preload(scene.model, 'fetch')
+        preload('./matcaps/070B0C_B2C7CE_728FA3_5B748B-256px.png', 'image')
+        scene.load().catch(() => {})
+      }
+    }, { rootMargin: '0px 0px 120px' })
+    nearby.observe(element)
     observer.observe(element)
     element.addEventListener('webglcontextlost', contextLost, true)
     document.addEventListener('visibilitychange', visibility)
     media.addEventListener('change', motion)
     return () => {
+      nearby.disconnect()
       observer.disconnect()
       element.removeEventListener('webglcontextlost', contextLost, true)
       document.removeEventListener('visibilitychange', visibility)
       media.removeEventListener('change', motion)
     }
-  }, [])
+  }, [scene])
 
   const image = <img className="scene-poster" src={poster} alt={label} loading="lazy" />
   return (

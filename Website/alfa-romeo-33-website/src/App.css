@@ -677,9 +677,11 @@ footer {
 
 .door-toggle {
   position: absolute;
-  bottom: 0;
-  left: 50%;
+  top: 100%;
+  left: var(--grille-x);
   transform: translateX(-50%);
+  visibility: hidden;
+  white-space: nowrap;
   min-height: 44px;
   padding: 0 12px;
   border: 0;

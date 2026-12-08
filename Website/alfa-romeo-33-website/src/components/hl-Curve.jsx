@@ -1,3 +1,4 @@
+import curveModel from '../models/curve.glb?url'
 import DemandPresentation from './DemandPresentation'
 import HighlightCanvas from './HighlightCanvas'
 import { useGLTF } from '@react-three/drei'
@@ -5,7 +6,7 @@ import CarStillModel from './carStill'
 import { Suspense } from 'react'
 
 export default function HLCurve({ active, reduced }) {
-  const { cameras } = useGLTF('./carModel/Curve_r3f.gltf')
+  const { cameras } = useGLTF(curveModel)
 
   return (
     <HighlightCanvas active={active} camera={cameras[0]}>
