@@ -525,13 +525,37 @@ h2 {
 
 .gallery-body {
   grid-column: 2/12;
+  min-width: 0;
 }
 
 .carousel {
-  grid-column: 2/12;
-  overflow-x: scroll;
-  white-space: nowrap;
-  scroll-snap-type: mandatory;
+  overflow-x: auto;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.carousel[data-dragging] { cursor: grabbing; }
+.carousel:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.gallery-track {
+  display: grid;
+  width: 1857px;
+  grid-template-columns: 642fr 422fr 311fr 422fr;
+  column-gap: 1.077%;
+}
+
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.gallery-column img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media screen and (max-width: 768px) {
@@ -561,18 +585,7 @@ h2 {
     grid-column: 2/8;
   }
 
-  .carousel {
-    grid-column: 2/8;
-    overflow-x: scroll;
-    white-space: nowrap;
-    scroll-snap-type: mandatory;
-  }
-
-  .carousel-images {
-    width: 250%;
-    object-fit: cover;
-    scroll-snap-align: start;
-  }
+  .gallery-track { width: 250%; }
 }
 
 footer {
@@ -660,4 +673,21 @@ footer {
 }
 
 .scene-poster { object-fit: contain; }
-.door-control:focus-visible { outline: 2px solid var(--white-text); }
+.door-control { position: relative; }
+
+.door-toggle {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  background: var(--black);
+  color: var(--white-text);
+  font: 500 0.875rem "Space Grotesk", sans-serif;
+  cursor: pointer;
+}
+
+.door-toggle:hover { color: var(--black); background: var(--white-text); }
+.door-toggle:focus-visible { outline: 2px solid var(--white-text); outline-offset: 3px; }
