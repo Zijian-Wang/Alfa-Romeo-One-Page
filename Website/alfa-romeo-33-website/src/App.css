@@ -530,9 +530,53 @@ h2 {
 
 .carousel {
   overflow-x: auto;
+  scrollbar-width: none;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.carousel::-webkit-scrollbar { display: none; }
+
+.gallery-scrollbar {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  --thumb-color: rgb(17 16 15 / 36%);
+}
+.gallery-scrollbar[hidden] { display: none; }
+.gallery-scrollbar:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.gallery-scrollbar::-webkit-slider-runnable-track { background: transparent; }
+.gallery-scrollbar::-moz-range-track { background: transparent; }
+.gallery-scrollbar::-moz-range-progress { background: transparent; }
+.gallery-scrollbar::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--thumb-width);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--thumb-color);
+  cursor: grab;
+}
+.gallery-scrollbar::-moz-range-thumb {
+  width: var(--thumb-width);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--thumb-color);
+  cursor: grab;
+}
+.gallery-scrollbar:active::-webkit-slider-thumb { cursor: grabbing; }
+.gallery-scrollbar:active::-moz-range-thumb { cursor: grabbing; }
+@media (forced-colors: active) {
+  .gallery-scrollbar { --thumb-color: ButtonText; }
 }
 
 .carousel[data-dragging] { cursor: grabbing; }

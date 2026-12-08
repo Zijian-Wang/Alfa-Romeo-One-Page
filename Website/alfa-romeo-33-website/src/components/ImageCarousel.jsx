@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import openDoors from '../img/gallery/open-doors.webp'
 import display from '../img/gallery/display.webp'
 import cockpit from '../img/gallery/cockpit.webp'
@@ -21,6 +21,25 @@ const columns = [
 
 export default function ImageCarousel() {
   const drag = useRef(null)
+  const viewport = useRef(null)
+  const scrollbar = useRef(null)
+
+  useLayoutEffect(() => {
+    const gallery = viewport.current
+    const bar = scrollbar.current
+    function measure() {
+      const max = gallery.scrollWidth - gallery.clientWidth
+      bar.hidden = max <= 0
+      bar.max = max
+      bar.value = gallery.scrollLeft
+      bar.style.setProperty('--thumb-width', (100 * gallery.clientWidth / gallery.scrollWidth) + '%')
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(gallery)
+    observer.observe(gallery.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
 
   function startDrag(event) {
     if (event.pointerType !== 'mouse' || event.button !== 0) return
@@ -46,19 +65,25 @@ export default function ImageCarousel() {
   }
 
   return (
-    <div className="carousel" role="region" aria-label="33 Stradale photo gallery" tabIndex={0}
-      onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
-      onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-      <div className="gallery-track">
-        {columns.map(column => (
-          <div className="gallery-column" key={column[0][0]}>
-            {column.map(([src, alt, width, height]) => (
-              <img key={src} src={src} alt={alt} width={width} height={height}
-                loading="lazy" draggable={false} />
-            ))}
-          </div>
-        ))}
+    <>
+      <div className="carousel" ref={viewport} role="region" aria-label="33 Stradale photo gallery" tabIndex={0}
+        onScroll={event => { scrollbar.current.value = event.currentTarget.scrollLeft }}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
+        onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+        <div className="gallery-track">
+          {columns.map(column => (
+            <div className="gallery-column" key={column[0][0]}>
+              {column.map(([src, alt, width, height]) => (
+                <img key={src} src={src} alt={alt} width={width} height={height}
+                  loading="lazy" draggable={false} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+      <input className="gallery-scrollbar" ref={scrollbar} type="range"
+        aria-label="Gallery scroll position" min="0" defaultValue="0"
+        onInput={event => { viewport.current.scrollLeft = event.currentTarget.valueAsNumber }} />
+    </>
   )
 }
