@@ -677,17 +677,17 @@ footer {
 
 .door-toggle {
   position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   min-height: 44px;
-  padding: 0 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 2rem;
-  background: var(--black);
-  color: var(--white-text);
-  font: 500 0.875rem "Space Grotesk", sans-serif;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--white-bg);
+  font: 400 0.8rem "Space Grotesk", sans-serif;
   cursor: pointer;
 }
 
-.door-toggle:hover { color: var(--black); background: var(--white-text); }
-.door-toggle:focus-visible { outline: 2px solid var(--white-text); outline-offset: 3px; }
+.door-toggle:hover { text-decoration: underline; }
+.door-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }

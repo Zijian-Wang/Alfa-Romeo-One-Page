@@ -15,7 +15,7 @@ export default function HLDoor({ active, reduced }) {
         </Suspense>
       </HighlightCanvas>
       <button className="door-toggle" type="button" onClick={toggle}>
-        {open ? 'Close doors' : 'Open doors'}
+        {open ? 'close doors' : 'open doors'}
       </button>
     </div>
   )

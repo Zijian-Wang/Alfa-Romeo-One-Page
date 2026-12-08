@@ -82,7 +82,7 @@ function App() {
                   racing car.
                 </p>
               </div>
-              <Highlight scene={HLCurve} poster="/posters/curve.jpg" label="Front bodywork of the 33 Stradale" />
+              <Highlight scene={HLCurve} poster="./posters/curve.jpg" label="Front bodywork of the 33 Stradale" />
             </div>
 
             <div className="hl-card">
@@ -96,7 +96,7 @@ function App() {
                   Stradale's distinctive and exotic appearance.
                 </p>
               </div>
-              <Highlight scene={HLDoor} poster="/posters/door.jpg" label="33 Stradale with its butterfly doors open" />
+              <Highlight scene={HLDoor} poster="./posters/door.jpg" label="33 Stradale with its butterfly doors open" />
             </div>
             <div className="hl-card">
               <div className="hl-card-content">
@@ -109,7 +109,7 @@ function App() {
                   it highly sought after by collectors.
                 </p>
               </div>
-              <Highlight scene={HLCollections} poster="/posters/collection.jpg" label="Collection of 33 Stradale models" />
+              <Highlight scene={HLCollections} poster="./posters/collection.jpg" label="Collection of 33 Stradale models" />
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@ function App() {
           <p>
             Design & Coded with love by{' '}
             <a
-              href="https://zijiandesign.myportfolio.com/"
+              href="https://zanekian.com/"
               target={'_blank'}
               rel={'noreferrer'}
             >
