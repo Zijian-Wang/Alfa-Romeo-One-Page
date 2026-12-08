@@ -45,13 +45,15 @@ export default function Highlight({ scene, poster, label }) {
     const contextLost = () => setLost(true)
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
-      if (entry.isIntersecting && supportsWebGL()) setEntered(true)
+      if (entry.isIntersecting && supportsWebGL()) {
+        preload(scene.model, 'fetch')
+        setEntered(true)
+      }
     })
     const nearby = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || document.hidden) return
       nearby.disconnect()
       if (!navigator.connection?.saveData && supportsWebGL()) {
-        preload(scene.model, 'fetch')
         preload('./matcaps/070B0C_B2C7CE_728FA3_5B748B-256px.png', 'image')
         scene.load().catch(() => {})
       }
